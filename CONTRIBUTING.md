@@ -39,7 +39,7 @@ git commit -m "Describe what you did"
 ## 4. Push Your Branch to GitHub
 First time pushing:
 ```bash
-git push -u origin ab-feature-name
+git push -u origin initials-feature
 ```
 
 Examples:\
