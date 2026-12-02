@@ -1,0 +1,9 @@
+# CMake build files
+/build/
+
+# Generated log files
+/log/
+
+
+# Operating System Files
+.DS_Store

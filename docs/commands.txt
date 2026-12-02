@@ -1,0 +1,6 @@
+1. To build
+cmake --build build
+
+2. To execute
+./build/FileViewer.app/Contents/MacOS/FileViewer
+open build/FileViewer.app
