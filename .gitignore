@@ -7,3 +7,5 @@
 
 # Operating System Files
 .DS_Store
+
+/tools/a.out
