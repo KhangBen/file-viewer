@@ -15,8 +15,8 @@ class FileMode
         uintmax_t lastReadPosition;
 
     public:
-        FileMode(string filePa);
-        bool checkForUpdates();
+        FileMode();
+        string checkForUpdates();
         virtual string getTargetFile() = 0;
         virtual ~FileMode();
 };

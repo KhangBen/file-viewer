@@ -5,7 +5,7 @@ import random
 def main():
     logging.basicConfig(filename="../logs/server.log",
                         format = "%(asctime)s %(levelname)s %(message)s",
-                        filemode = 'w' # appending to file change to 'a'
+                        filemode = 'a' # appending to file change to 'a'
                         )
 
     logger = logging.getLogger()

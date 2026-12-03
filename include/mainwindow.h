@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <FileMode.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -25,5 +26,8 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
+    FileMode* activeMode = nullptr;
+
 };
+
 #endif // MAINWINDOW_H

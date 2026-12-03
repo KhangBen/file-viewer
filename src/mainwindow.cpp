@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "SingleFileFactory.h"
 
 #include <QFileDialog>
 
@@ -23,6 +24,7 @@ MainWindow::~MainWindow()
 {
     qDebug() << "Quitting Program";
     delete ui;
+    delete activeMode;
 }
 
 void MainWindow::handleOpenFile()
@@ -48,8 +50,22 @@ void MainWindow::handleOpenFile()
     // get the relative directory of the filename using current directory
     QString relative_dir = current_dir.relativeFilePath(fileName);
 
-    ui->filePath->setText("Current File: " + relative_dir);
+    // showing the textbox as the relative directory
+    ui->filePath->setText("   Current File: " + relative_dir);
     qDebug() << "Opening File: " + relative_dir;
+
+    // creating SingleFileFactory object
+    SingleFileFactory singleFactory;
+
+    // call createMode() with the selected path and store returned object in activeMode
+    delete activeMode;
+    activeMode = singleFactory.createMode(fileName.toStdString());
+
+    // call checkForUpdates()
+    string text_output = activeMode->checkForUpdates();
+
+    // display returned text in GUI
+    ui->fileOutput->setText(QString::fromStdString(text_output));
 
 }
 
