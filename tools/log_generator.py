@@ -3,7 +3,7 @@ import time
 import random
 
 def main():
-    logging.basicConfig(filename="../logs/server.log",
+    logging.basicConfig(filename="../logs/server1.log",
                         format = "%(asctime)s %(levelname)s %(message)s",
                         filemode = 'a' # appending to file change to 'a'
                         )
@@ -50,8 +50,8 @@ def main():
         message = random.choice(log_messages[selected_function.__name__])
         selected_function(message)
         print(f"{selected_function.__name__}: {message}")
-        time.sleep(random.randint(1, 4))
-        # time.sleep(1)
+        # time.sleep(random.randint(1, 2))
+        time.sleep(1)
 
 
 if __name__ == "__main__":

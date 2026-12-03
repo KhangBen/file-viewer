@@ -43,23 +43,41 @@ string FileMode::readFile()
 
 string FileMode::checkForUpdates()
 {
+    // getting the target file location path
     string targetFileLocation = getTargetFile();
 
+    // if the filepath str is empty, return empty str
     if (targetFileLocation.empty())
         return "";
 
+    // if the location changed, then change the filePath and the last read position
     if (targetFileLocation != this->filePath) {
         this->filePath = targetFileLocation; 
         this->lastReadPosition = 0;
     }
 
-    this->fileSize = filesystem::file_size(targetFileLocation);
+    error_code ec;
 
+    // getting the file size
+    this->fileSize = filesystem::file_size(targetFileLocation, ec);
+
+    // checking if the file exists in that path
+    if (ec) {
+        // cout << "Error (" << ec.value() << "): " << ec.message() << endl;
+        this->fileSize = 0;
+        this->lastReadPosition = 0;
+        return "";
+    }
+
+    // there is no change to the file
     if (this->fileSize == this->lastReadPosition)
         return "";
+    // there are changes to the file
     else if (this->fileSize > this->lastReadPosition)
         return readFile();
-    // return to this to finish, because a file size could be smaller after removing some logs
-    else
-        return "File got corrupted or removed.";
+    // file got truncated or some logs to deleted
+    else {
+        this->lastReadPosition = 0;
+        return readFile();
+    }
 }

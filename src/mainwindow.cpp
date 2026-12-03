@@ -94,10 +94,16 @@ void MainWindow::handleOpenFile()
     // creating SingleFileFactory object
     SingleFileFactory singleFactory;
 
-    // call createMode() with the selected path and store returned object in activeMode
+    // delete previous object
     delete activeMode;
+
+    // remove previous file's output
+    ui->fileOutput->clear();
+
+    // call createMode() with the selected path and store returned object in activeMode
     activeMode = singleFactory.createMode(fileName.toStdString());
 
+    // read and displays the newly selected file's contents
     handleFileUpdates();
 
 }
