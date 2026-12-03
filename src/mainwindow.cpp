@@ -3,6 +3,7 @@
 #include "SingleFileFactory.h"
 
 #include <QFileDialog>
+#include <QScrollBar>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -18,6 +19,10 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->capture, SIGNAL(clicked()),this,SLOT(handleCapture()));
 
     ui->filePath->setText("Current File: ");
+
+    timer = new QTimer(this);
+    connect(timer, SIGNAL(timeout()), this, SLOT(handleFileUpdates()));
+    timer->start(500);
 }
 
 MainWindow::~MainWindow()
@@ -27,9 +32,41 @@ MainWindow::~MainWindow()
     delete activeMode;
 }
 
+void MainWindow::handleFileUpdates()
+{
+    if (activeMode == nullptr) {
+        return;
+    }
+
+    // get newly appended content
+    string text_output = activeMode->checkForUpdates();
+
+    if (text_output.empty()) {
+        return;
+    }
+    
+    // save the current scrollbar position
+    QScrollBar* scrollBar = ui->fileOutput->verticalScrollBar();
+    int previousPosition = scrollBar->value();
+
+    // insert new content at the end of the document
+    QTextCursor cursor = ui->fileOutput->textCursor();
+    cursor.movePosition(QTextCursor::End);
+    cursor.insertText(QString::fromStdString(text_output));
+
+    // handle automatic scrolling
+    if (ui->scrollCheckBox->isChecked())
+        scrollBar->setValue(scrollBar->maximum());
+    else   
+        scrollBar->setValue(previousPosition);
+
+}
+
 void MainWindow::handleOpenFile()
 {
     qDebug() << "Open File button clicked";
+
+    // open file selection dialog
     QString fileName = QFileDialog::getOpenFileName(
         this,
         tr("Open File"),
@@ -61,11 +98,7 @@ void MainWindow::handleOpenFile()
     delete activeMode;
     activeMode = singleFactory.createMode(fileName.toStdString());
 
-    // call checkForUpdates()
-    string text_output = activeMode->checkForUpdates();
-
-    // display returned text in GUI
-    ui->fileOutput->setText(QString::fromStdString(text_output));
+    handleFileUpdates();
 
 }
 

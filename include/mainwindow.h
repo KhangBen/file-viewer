@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <FileMode.h>
+#include <QTimer>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -24,10 +25,12 @@ private slots:
     void handleRegexRules();
     void handleCapture();
 
+    void handleFileUpdates();
+
 private:
     Ui::MainWindow *ui;
     FileMode* activeMode = nullptr;
-
+    QTimer *timer;
 };
 
 #endif // MAINWINDOW_H
