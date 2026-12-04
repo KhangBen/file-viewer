@@ -13,11 +13,15 @@ qt_add_executable(FileViewer
     src/SingleFileFactory.cpp
     src/SingleFileMode.cpp
     src/ui/mainwindow.ui
+    src/DirectoryFactory.cpp
+    src/DirectoryMode.cpp
     include/mainwindow.h
     include/FileMode.h
     include/FileModeFactory.h
     include/SingleFileFactory.h
     include/SingleFileMode.h
+    include/DirectoryFactory.h
+    include/DirectoryMode.h
 )
 
 target_link_libraries(FileViewer

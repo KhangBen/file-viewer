@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "SingleFileFactory.h"
+#include "DirectoryFactory.h"
 
 #include <QFileDialog>
 #include <QScrollBar>
@@ -111,6 +112,36 @@ void MainWindow::handleOpenFile()
 void MainWindow::handleOpenDirectory()
 {
     qDebug() << "Open Directory button clicked";
+
+    // open the directory dialog to get directory path
+    QString directoryPath = QFileDialog::getExistingDirectory(
+        this,
+        tr("Open Directory"),
+        ".",
+        QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks
+    );
+
+    // user canceled directory selection dialog
+    if (directoryPath.isEmpty())
+    {
+        qDebug() << "user canceled directory selection dialog";
+        return;
+    }
+
+    // create directory factory object
+    DirectoryFactory directoryFactory;
+
+    // delete previous object
+    delete activeMode;
+
+    // clear previous file's output
+    ui->fileOutput->clear();
+
+    // call createMode() with the selected path and store returned object in activeMode
+    activeMode = directoryFactory.createMode(directoryPath.toStdString());
+
+    // read and displays the newly selected file's contents
+    handleFileUpdates();
 }
 
 void MainWindow::handleRegexRules()

@@ -3,7 +3,7 @@ import time
 import random
 
 def main():
-    logging.basicConfig(filename="../logs/server1.log",
+    logging.basicConfig(filename="../logs/server.log",
                         format = "%(asctime)s %(levelname)s %(message)s",
                         filemode = 'a' # appending to file change to 'a'
                         )
