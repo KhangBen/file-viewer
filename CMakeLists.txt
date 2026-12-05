@@ -9,8 +9,22 @@ qt_add_executable(FileViewer
     WIN32 MACOSX_BUNDLE
     src/main.cpp
     src/mainwindow.cpp
-    include/mainwindow.h
+    src/FileMode.cpp
+    src/SingleFileFactory.cpp
+    src/SingleFileMode.cpp
     src/ui/mainwindow.ui
+    src/DirectoryFactory.cpp
+    src/DirectoryMode.cpp
+    src/Subject.cpp
+    include/mainwindow.h
+    include/FileMode.h
+    include/FileModeFactory.h
+    include/SingleFileFactory.h
+    include/SingleFileMode.h
+    include/DirectoryFactory.h
+    include/DirectoryMode.h
+    include/Observer.h
+    include/Subject.h
 )
 
 target_link_libraries(FileViewer
