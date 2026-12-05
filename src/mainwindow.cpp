@@ -33,34 +33,58 @@ MainWindow::~MainWindow()
     delete activeMode;
 }
 
+void MainWindow::update(FileEvent event, const string& data)
+{
+    switch (event) 
+    {
+        case FileEvent::FILE_CHANGED:
+        {
+            // clear previous file's output
+            ui->fileOutput->clear();
+
+            // showing the textbox as the relative directory
+                // get the current directory 
+            QDir current_dir(".");
+
+            // get the relative directory of the filename using current directory
+            QString relative_dir = current_dir.relativeFilePath(QString::fromStdString(data));
+
+            // showing the textbox as the relative directory
+            ui->filePath->setText("   Current File: " + relative_dir);
+            qDebug() << "Opening File: " + relative_dir;          
+
+            break;
+        }
+
+        case FileEvent::NEW_CONTENT:
+        {
+            // save the current scrollbar position
+            QScrollBar* scrollBar = ui->fileOutput->verticalScrollBar();
+            int previousPosition = scrollBar->value();
+
+            // insert new content at the end of the document
+            QTextCursor cursor = ui->fileOutput->textCursor();
+            cursor.movePosition(QTextCursor::End);
+            cursor.insertText(QString::fromStdString(data));
+
+            // handle automatic scrolling
+            if (ui->scrollCheckBox->isChecked())
+                scrollBar->setValue(scrollBar->maximum());
+            else   
+                scrollBar->setValue(previousPosition);
+            break;
+        }
+    }
+
+}
+
 void MainWindow::handleFileUpdates()
 {
     if (activeMode == nullptr) {
         return;
     }
 
-    // get newly appended content
-    string text_output = activeMode->checkForUpdates();
-
-    if (text_output.empty()) {
-        return;
-    }
-    
-    // save the current scrollbar position
-    QScrollBar* scrollBar = ui->fileOutput->verticalScrollBar();
-    int previousPosition = scrollBar->value();
-
-    // insert new content at the end of the document
-    QTextCursor cursor = ui->fileOutput->textCursor();
-    cursor.movePosition(QTextCursor::End);
-    cursor.insertText(QString::fromStdString(text_output));
-
-    // handle automatic scrolling
-    if (ui->scrollCheckBox->isChecked())
-        scrollBar->setValue(scrollBar->maximum());
-    else   
-        scrollBar->setValue(previousPosition);
-
+    activeMode->checkForUpdates();
 }
 
 void MainWindow::handleOpenFile()
@@ -82,16 +106,6 @@ void MainWindow::handleOpenFile()
         return;
     }
 
-    // get the current directory 
-    QDir current_dir(".");
-
-    // get the relative directory of the filename using current directory
-    QString relative_dir = current_dir.relativeFilePath(fileName);
-
-    // showing the textbox as the relative directory
-    ui->filePath->setText("   Current File: " + relative_dir);
-    qDebug() << "Opening File: " + relative_dir;
-
     // creating SingleFileFactory object
     SingleFileFactory singleFactory;
 
@@ -103,6 +117,9 @@ void MainWindow::handleOpenFile()
 
     // call createMode() with the selected path and store returned object in activeMode
     activeMode = singleFactory.createMode(fileName.toStdString());
+
+    // Register MainWindow with the new Subject
+    activeMode->attach(this);
 
     // read and displays the newly selected file's contents
     handleFileUpdates();
@@ -134,11 +151,17 @@ void MainWindow::handleOpenDirectory()
     // delete previous object
     delete activeMode;
 
-    // clear previous file's output
+    // remove previous file's output
     ui->fileOutput->clear();
 
+    // waiting for log files in the directory
+    ui->fileOutput->setText("Waiting for log files...");
+    
     // call createMode() with the selected path and store returned object in activeMode
     activeMode = directoryFactory.createMode(directoryPath.toStdString());
+
+    // Register MainWindow with the new Subject
+    activeMode->attach(this);
 
     // read and displays the newly selected file's contents
     handleFileUpdates();

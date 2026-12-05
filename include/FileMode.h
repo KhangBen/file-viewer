@@ -1,10 +1,11 @@
 #ifndef FILEMODE_H
 #define FILEMODE_H
 
+#include "Subject.h"
 #include <iostream>
 using namespace std;
 
-class FileMode
+class FileMode : public Subject
 {
     private:
     string readFile();
@@ -16,7 +17,7 @@ class FileMode
 
     public:
         FileMode();
-        string checkForUpdates();
+        void checkForUpdates();
         virtual string getTargetFile() = 0;
         virtual ~FileMode();
 };

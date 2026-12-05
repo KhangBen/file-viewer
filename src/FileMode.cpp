@@ -41,19 +41,20 @@ string FileMode::readFile()
     return newContent; 
 }
 
-string FileMode::checkForUpdates()
+void FileMode::checkForUpdates()
 {
     // getting the target file location path
     string targetFileLocation = getTargetFile();
 
-    // if the filepath str is empty, return empty str
+    // if the filepath str is empty
     if (targetFileLocation.empty())
-        return "";
+        return;
 
     // if the location changed, then change the filePath and the last read position
     if (targetFileLocation != this->filePath) {
         this->filePath = targetFileLocation; 
         this->lastReadPosition = 0;
+        notify(FileEvent::FILE_CHANGED, this->filePath);
     }
 
     error_code ec;
@@ -66,18 +67,25 @@ string FileMode::checkForUpdates()
         // cout << "Error (" << ec.value() << "): " << ec.message() << endl;
         this->fileSize = 0;
         this->lastReadPosition = 0;
-        return "";
+        return;
     }
 
     // there is no change to the file
     if (this->fileSize == this->lastReadPosition)
-        return "";
+        return;
     // there are changes to the file
     else if (this->fileSize > this->lastReadPosition)
-        return readFile();
+    {
+        string content = readFile();
+        if (!content.empty())
+            notify(FileEvent::NEW_CONTENT, content);
+    }
     // file got truncated or some logs to deleted
-    else {
+    else 
+    {
         this->lastReadPosition = 0;
-        return readFile();
+        string content = readFile();
+        if (!content.empty())
+            notify(FileEvent::NEW_CONTENT, content);    
     }
 }
