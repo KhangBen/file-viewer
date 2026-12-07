@@ -3,6 +3,8 @@
 
 #include "QDebug"
 #include "QMessageBox"
+#include "QString"
+
 // RegexRulesDialog
 
 RegexRulesDialog::RegexRulesDialog(RegexProcessor& processor, QWidget* parent)
@@ -18,6 +20,9 @@ RegexRulesDialog::RegexRulesDialog(RegexProcessor& processor, QWidget* parent)
     connect(ui->removeRuleButton, SIGNAL(clicked()),this,SLOT(handleRemoveRule()));
     connect(ui->clearAllButton, SIGNAL(clicked()),this,SLOT(handleClearRules()));
     connect(ui->closeButton, SIGNAL(clicked()),this,SLOT(handleClose()));
+
+    // calling refresh table
+    refreshTable();
     
 }
 
@@ -55,11 +60,29 @@ void RegexRulesDialog::handleAddRule()
 void RegexRulesDialog::handleRemoveRule()
 {
     qDebug() << "Remove Rule Button Clicked";
+
+    if (ui->rulesTable->selectionModel()->hasSelection())
+    {
+        // get the row selected from the user
+        int row = ui->rulesTable->currentRow();
+
+        // removing the row
+        processor.removeRule(row);
+
+        // refresh the table
+        refreshTable();
+    }
 }
 
 void RegexRulesDialog::handleClearRules()
 {
     qDebug() << "Clear Rule Button Clicked";
+    
+    // clear all the rules
+    processor.clearRule();
+
+    // refresh the table
+    refreshTable();
 }
 
 void RegexRulesDialog::handleClose()
@@ -71,6 +94,31 @@ void RegexRulesDialog::handleClose()
 void RegexRulesDialog::refreshTable()
 {
     qDebug() << "Refreshing Table Implementation...";
+
+    // retrieve the vector
+    const vector<RegexRule>& rules = processor.getRules();
+
+    // setting row count
+    ui->rulesTable->setRowCount(rules.size());
+
+    // populating the table
+    for (int row = 0; row < rules.size(); row++)
+    {
+        ui->rulesTable->setItem(row, 0, new QTableWidgetItem(QString::fromStdString(rules[row].patternText)));
+
+        QString operation; 
+
+        if (rules[row].type == RuleType::HIGHLIGHT)
+        {
+            operation = "Highlight";
+        }
+        else
+        {
+            operation = "Filter";
+        }
+
+        ui->rulesTable->setItem(row, 1, new QTableWidgetItem(operation));
+    }
 }
 
 

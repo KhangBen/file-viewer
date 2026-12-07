@@ -6,6 +6,8 @@
 
 #include <QFileDialog>
 #include <QScrollBar>
+#include <QTextCharFormat>
+#include <sstream>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -43,8 +45,11 @@ void MainWindow::update(FileEvent event, const string& data)
             // clear previous file's output
             ui->fileOutput->clear();
 
+            // clear rawLogs
+            rawLogs.clear();
+
             // showing the textbox as the relative directory
-                // get the current directory 
+            // get the current directory 
             QDir current_dir(".");
 
             // get the relative directory of the filename using current directory
@@ -63,10 +68,14 @@ void MainWindow::update(FileEvent event, const string& data)
             QScrollBar* scrollBar = ui->fileOutput->verticalScrollBar();
             int previousPosition = scrollBar->value();
 
-            // insert new content at the end of the document
-            QTextCursor cursor = ui->fileOutput->textCursor();
-            cursor.movePosition(QTextCursor::End);
-            cursor.insertText(QString::fromStdString(data));
+            // breaking down the data and applying regex if needed
+            istringstream iss(data);
+            string logRecord; 
+            while (getline(iss, logRecord, '\n'))
+            {
+                rawLogs.push_back(logRecord);
+                displayLine(logRecord);
+            }
 
             // handle automatic scrolling
             if (ui->scrollCheckBox->isChecked())
@@ -116,6 +125,9 @@ void MainWindow::handleOpenFile()
     // remove previous file's output
     ui->fileOutput->clear();
 
+    // clear rawLogs
+    rawLogs.clear();
+
     // call createMode() with the selected path and store returned object in activeMode
     activeMode = singleFactory.createMode(fileName.toStdString());
 
@@ -155,6 +167,9 @@ void MainWindow::handleOpenDirectory()
     // remove previous file's output
     ui->fileOutput->clear();
 
+    // clear rawLogs
+    rawLogs.clear();
+
     // waiting for log files in the directory
     ui->fileOutput->setText("Waiting for log files...");
     
@@ -174,11 +189,60 @@ void MainWindow::handleRegexRules()
 
     RegexRulesDialog regex(processor, this);
 
-    if (regex.exec() == QDialog::Accepted)
-    {
-        // qDebug() << "Regex Dialog Executed";
-    }
+    regex.exec();
+    refreshDisplay();
         
+}
+
+void MainWindow::displayLine(const string& line)
+{
+    ProcessResult result = processor.process(line);
+
+    // hide the information if the result is hidden
+    if (result.hidden)
+    {
+        return;
+    }
+
+    // creating formatting object
+    QTextCharFormat format;
+
+    // if result is highlighted
+    if (result.highlighted)
+    {
+        // configuring colors
+        format.setBackground(Qt::yellow);
+        format.setForeground(Qt::black);
+    }
+
+
+    // insert new content at the end of the document
+    QTextCursor cursor = ui->fileOutput->textCursor();
+    cursor.movePosition(QTextCursor::End);
+    cursor.insertText(QString::fromStdString(line + "\n"), format);
+}
+
+void MainWindow::refreshDisplay()
+{
+    // save the current scrollbar position
+    QScrollBar* scrollBar = ui->fileOutput->verticalScrollBar();
+    int previousPosition = scrollBar->value();
+
+    // clear the GUI textbox
+    ui->fileOutput->clear();
+
+    // iterate through the rawLogs
+    for (const string& text : rawLogs)
+    {
+        // call displayLine() for each line
+        displayLine(text);
+    }
+
+    // handle automatic scrolling
+    if (ui->scrollCheckBox->isChecked())
+        scrollBar->setValue(scrollBar->maximum());
+    else   
+        scrollBar->setValue(previousPosition);
 }
 
 void MainWindow::handleCapture()

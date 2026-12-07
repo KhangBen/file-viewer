@@ -98,7 +98,7 @@
        </item>
        <item>
         <property name="text">
-         <string>Filter</string>
+         <string>Hide Matches</string>
         </property>
        </item>
       </widget>

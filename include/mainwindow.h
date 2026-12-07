@@ -1,11 +1,14 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include <QMainWindow>
 #include "FileMode.h"
 #include "Observer.h"
-#include <QTimer>
 #include "RegexProcessor.h"
+
+#include <vector>
+#include <string>
+#include <QTimer>
+#include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -37,6 +40,10 @@ private:
     void update(FileEvent event, const string& data) override;
 
     RegexProcessor processor; 
+    vector<string> rawLogs;
+
+    void displayLine(const string& line);
+    void refreshDisplay();
 };
 
 #endif // MAINWINDOW_H
