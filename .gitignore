@@ -4,12 +4,13 @@
 # Generated log files
 /log/
 
-
 # Operating System Files
 .DS_Store
 
 /tools/a.out
 
-
 # Ignore .bk files
 *.bk
+
+# Ignore test_ files
+test_*
