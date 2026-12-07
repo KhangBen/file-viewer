@@ -2,6 +2,7 @@
 #include "ui_mainwindow.h"
 #include "SingleFileFactory.h"
 #include "DirectoryFactory.h"
+#include "RegexRulesDialog.h"
 
 #include <QFileDialog>
 #include <QScrollBar>
@@ -170,9 +171,18 @@ void MainWindow::handleOpenDirectory()
 void MainWindow::handleRegexRules()
 {
     qDebug() << "Regex Rules button clicked";
+
+    RegexRulesDialog regex(processor, this);
+
+    if (regex.exec() == QDialog::Accepted)
+    {
+        // qDebug() << "Regex Dialog Executed";
+    }
+        
 }
 
 void MainWindow::handleCapture()
 {
     qDebug() << "Capture button clicked";
+
 }

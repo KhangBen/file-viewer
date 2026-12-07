@@ -5,6 +5,7 @@
 #include "FileMode.h"
 #include "Observer.h"
 #include <QTimer>
+#include "RegexProcessor.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -34,6 +35,8 @@ private:
     QTimer *timer;
 
     void update(FileEvent event, const string& data) override;
+
+    RegexProcessor processor; 
 };
 
 #endif // MAINWINDOW_H
