@@ -1,9 +1,9 @@
 #include "RegexRulesDialog.h"
 #include "ui_RegexRulesDialog.h"
 
-#include "QDebug"
-#include "QMessageBox"
-#include "QString"
+#include <QDebug>
+#include <QMessageBox>
+#include <QString>
 
 // RegexRulesDialog
 
@@ -13,6 +13,7 @@ RegexRulesDialog::RegexRulesDialog(RegexProcessor& processor, QWidget* parent)
     , processor(processor)
 {
     ui->setupUi(this);
+    setAttribute(Qt::WA_DeleteOnClose);
     this->setWindowTitle("Regex Rules");
 
     // connect(ui->objectName, SIGNAL(clicked()),this,SLOT(on_objectName_clicked()));
@@ -53,6 +54,7 @@ void RegexRulesDialog::handleAddRule()
     {
         ui->patternInput->clear();
         refreshTable();
+        emit rulesChanged();
     }
 
 }
@@ -71,6 +73,8 @@ void RegexRulesDialog::handleRemoveRule()
 
         // refresh the table
         refreshTable();
+
+        emit rulesChanged();
     }
 }
 
@@ -83,6 +87,8 @@ void RegexRulesDialog::handleClearRules()
 
     // refresh the table
     refreshTable();
+
+    emit rulesChanged();
 }
 
 void RegexRulesDialog::handleClose()

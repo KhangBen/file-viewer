@@ -117,7 +117,7 @@
     </property>
     <property name="font">
      <font>
-      <pointsize>15</pointsize>
+      <pointsize>17</pointsize>
      </font>
     </property>
    </widget>

@@ -1,11 +1,12 @@
 #pragma once
 
-#include "QDialog"
 #include "RegexProcessor.h"
+
+#include <QDialog>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
-class RegexRulesDialog;
+    class RegexRulesDialog;
 }
 QT_END_NAMESPACE
 
@@ -28,5 +29,6 @@ class RegexRulesDialog : public QDialog
         void handleClearRules();
         void handleClose();
 
-
+    signals:
+        void rulesChanged();
 };

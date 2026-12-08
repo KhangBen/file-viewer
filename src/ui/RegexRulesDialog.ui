@@ -62,7 +62,7 @@
     <widget class="QLineEdit" name="patternInput">
      <property name="font">
       <font>
-       <pointsize>14</pointsize>
+       <pointsize>15</pointsize>
       </font>
      </property>
      <property name="text">
