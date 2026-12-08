@@ -2,7 +2,7 @@
 /build/
 
 # Generated log files
-/log/
+/logs/
 
 # Operating System Files
 .DS_Store
