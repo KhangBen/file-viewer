@@ -21,6 +21,8 @@ From the project root:
 
 ```bash
 cmake -S . -B build
+```
+```bash
 cmake --build build
 ```
 
@@ -29,15 +31,27 @@ cmake --build build
 On macOS:
 
 ```bash
+open build/FileViewer.app
+```
+
+for debugging use:
+```bash
 ./build/FileViewer.app/Contents/MacOS/FileViewer
 ```
+
 
 ## Development Tools
 
 Generate simulated server logs:
 
+Single File Log Generator:
 ```bash
-python3 tools/log_generator.py
+python3 scripts/log_generator.py single
+```
+
+Directory Mode Log Generator:
+```bash
+python3 scripts/log_generator.py directory
 ```
 
 ## Project Status
