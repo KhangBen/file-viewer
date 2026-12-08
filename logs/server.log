@@ -1,133 +1,62 @@
-2026-12-07 17:30:09,328 INFO Sever Connected
-2026-12-07 17:30:09,328 INFO Client Connected
-2026-12-07 17:30:10,333 CRITICAL Server Disconnected
-2026-12-07 17:30:11,338 WARNING High CPU Usage
-2026-12-07 17:30:12,340 CRITICAL Server Disconnected
-2026-12-07 17:30:13,344 INFO Client Connected
-2026-12-07 17:30:14,349 DEBUG Checking Configuration
-2026-12-07 17:30:15,353 DEBUG Processing Request
-2026-12-07 17:30:16,354 INFO Client Connected
-2026-12-07 17:30:17,359 ERROR File not found
-2026-12-07 17:30:18,365 WARNING Low Disk Space
-2026-12-07 17:30:19,367 ERROR File not found
-2026-12-07 17:30:20,369 ERROR Database Connection Failed
-2026-12-07 17:30:21,374 WARNING High Memory Usage
-2026-12-07 17:30:22,380 CRITICAL Server Disconnected
-2026-12-07 17:30:23,383 ERROR Database Connection Failed
-2026-12-07 17:30:24,385 CRITICAL Server Error
-2026-12-07 17:30:25,388 ERROR Database Connection Failed
-2026-12-07 17:30:26,392 CRITICAL Server Disconnected
-2026-12-07 17:30:27,396 DEBUG Processing Request
-2026-12-07 17:30:28,400 CRITICAL Server Disconnected
-2026-12-07 17:30:29,405 ERROR File not found
-2026-12-07 17:30:30,409 CRITICAL Server Disconnected
-2026-12-07 17:30:31,411 ERROR Database Connection Failed
-2026-12-07 17:30:32,416 CRITICAL Server Disconnected
-2026-12-07 17:30:33,422 CRITICAL Server Error
-2026-12-07 17:30:34,427 CRITICAL Server Error
-2026-12-07 17:30:35,432 WARNING Low Disk Space
-2026-12-07 17:30:36,435 WARNING Low Disk Space
-2026-12-07 17:30:37,441 INFO Client Connected
-2026-12-07 17:30:38,442 WARNING High Memory Usage
-2026-12-07 17:30:39,448 INFO Client Connected
-2026-12-07 17:30:40,452 WARNING High CPU Usage
-2026-12-07 17:30:41,458 DEBUG Checking Configuration
-2026-12-07 17:30:42,461 INFO Client Connected
-2026-12-07 17:30:43,467 CRITICAL Server Disconnected
-2026-12-07 17:30:44,471 DEBUG Checking Configuration
-2026-12-07 17:30:45,476 DEBUG Processing Request
-2026-12-07 17:30:46,479 CRITICAL Server Disconnected
-2026-12-07 17:30:47,483 INFO Client Connected
-2026-12-07 17:30:48,484 DEBUG Processing Request
-2026-12-07 17:30:49,489 INFO Client Connected
-2026-12-07 17:30:50,490 DEBUG Checking Configuration
-2026-12-07 17:30:51,495 INFO Client Connected
-2026-12-07 17:30:52,499 WARNING High Memory Usage
-2026-12-07 17:30:53,500 DEBUG Processing Request
-2026-12-07 17:30:54,506 WARNING High CPU Usage
-2026-12-07 17:30:55,511 ERROR Database Connection Failed
-2026-12-07 17:30:56,515 DEBUG Processing Request
-2026-12-07 17:30:57,521 DEBUG Checking Configuration
-2026-12-07 17:30:58,526 WARNING Low Disk Space
-2026-12-07 17:30:59,531 DEBUG Checking Configuration
-2026-12-07 17:31:00,534 CRITICAL Server Error
-2026-12-07 17:31:01,539 WARNING Low Disk Space
-2026-12-07 17:31:02,544 WARNING High Memory Usage
-2026-12-07 17:31:03,549 WARNING High CPU Usage
-2026-12-07 17:31:04,551 DEBUG Checking Configuration
-2026-12-07 17:31:05,557 DEBUG Processing Request
-2026-12-07 17:31:06,557 DEBUG Processing Request
-2026-12-07 17:31:07,561 WARNING High CPU Usage
-2026-12-07 17:31:08,563 DEBUG Checking Configuration
-2026-12-07 17:31:09,567 ERROR File not found
-2026-12-07 17:31:10,570 WARNING High Memory Usage
-2026-12-07 17:31:11,575 DEBUG Processing Request
-2026-12-07 17:31:12,578 DEBUG Processing Request
-2026-12-07 17:31:13,583 CRITICAL Server Error
-2026-12-07 17:31:14,585 INFO Client Connected
-2026-12-07 17:31:15,591 INFO Client Connected
-2026-12-07 17:31:16,596 INFO Client Connected
-2026-12-07 17:31:17,602 ERROR File not found
-2026-12-07 17:31:18,607 WARNING High Memory Usage
-2026-12-07 17:31:19,613 INFO Client Connected
-2026-12-07 17:31:20,616 ERROR Database Connection Failed
-2026-12-07 17:31:21,621 DEBUG Processing Request
-2026-12-07 17:31:22,625 WARNING Low Disk Space
-2026-12-07 17:31:23,630 INFO Client Connected
-2026-12-07 17:31:24,635 CRITICAL Server Disconnected
-2026-12-07 17:31:25,636 CRITICAL Server Disconnected
-2026-12-07 17:31:26,640 INFO Client Connected
-2026-12-07 17:31:27,645 WARNING High Memory Usage
-2026-12-07 17:31:28,649 ERROR Database Connection Failed
-2026-12-07 17:31:29,655 INFO Client Connected
-2026-12-07 17:31:30,658 DEBUG Checking Configuration
-2026-12-07 17:31:31,660 CRITICAL Server Disconnected
-2026-12-07 17:31:32,662 CRITICAL Server Disconnected
-2026-12-07 17:31:33,666 WARNING High Memory Usage
-2026-12-07 17:31:34,672 WARNING Low Disk Space
-2026-12-07 17:31:35,675 CRITICAL Server Disconnected
-2026-12-07 17:31:36,680 INFO Client Connected
-2026-12-07 17:31:37,685 ERROR Database Connection Failed
-2026-12-07 17:31:38,689 INFO Client Connected
-2026-12-07 17:31:39,694 CRITICAL Server Error
-2026-12-07 17:31:40,700 ERROR Database Connection Failed
-2026-12-07 17:31:41,705 ERROR Database Connection Failed
-2026-12-07 17:31:42,706 ERROR File not found
-2026-12-07 17:31:43,709 CRITICAL Server Disconnected
-2026-12-07 17:31:44,714 CRITICAL Server Error
-2026-12-07 17:31:45,720 WARNING Low Disk Space
-2026-12-07 17:31:46,721 WARNING High CPU Usage
-2026-12-07 17:31:47,724 DEBUG Processing Request
-2026-12-07 17:31:48,725 DEBUG Checking Configuration
-2026-12-07 17:31:49,726 WARNING High CPU Usage
-2026-12-07 17:31:50,731 CRITICAL Server Disconnected
-2026-12-07 17:31:51,735 DEBUG Checking Configuration
-2026-12-07 17:31:52,740 CRITICAL Server Error
-2026-12-07 17:31:53,745 DEBUG Processing Request
-2026-12-07 17:31:54,749 WARNING Low Disk Space
-2026-12-07 17:31:55,754 ERROR Database Connection Failed
-2026-12-07 17:31:56,760 ERROR File not found
-2026-12-07 17:31:57,763 WARNING Low Disk Space
-2026-12-07 17:31:58,768 ERROR Database Connection Failed
-2026-12-07 17:31:59,772 CRITICAL Server Disconnected
-2026-12-07 17:32:00,777 INFO Client Connected
-2026-12-07 17:32:01,781 ERROR Database Connection Failed
-2026-12-07 17:32:02,784 WARNING High Memory Usage
-2026-12-07 17:32:03,789 INFO Client Connected
-2026-12-07 17:32:04,793 DEBUG Checking Configuration
-2026-12-07 17:32:05,798 DEBUG Processing Request
-2026-12-07 17:32:06,800 INFO Client Connected
-2026-12-07 17:32:07,805 ERROR Database Connection Failed
-2026-12-07 17:32:08,809 INFO Client Connected
-2026-12-07 17:32:09,810 DEBUG Checking Configuration
-2026-12-07 17:32:10,812 INFO Client Connected
-2026-12-07 17:32:11,812 CRITICAL Server Disconnected
-2026-12-07 17:32:12,817 DEBUG Checking Configuration
-2026-12-07 17:32:13,821 CRITICAL Server Error
-2026-12-07 17:32:14,826 INFO Client Connected
-2026-12-07 17:32:15,828 WARNING Low Disk Space
-2026-12-07 17:32:16,832 ERROR File not found
-2026-12-07 17:32:17,836 CRITICAL Server Disconnected
-2026-12-07 17:32:18,841 ERROR File not found
-2026-12-07 17:32:19,842 CRITICAL Server Error
-2026-12-07 17:32:20,847 WARNING Low Disk Space
+2026-12-07 19:37:06,004 INFO Sever Connected
+2026-12-07 19:37:06,004 WARNING High CPU Usage
+2026-12-07 19:37:07,009 WARNING High CPU Usage
+2026-12-07 19:37:08,013 INFO Client Connected
+2026-12-07 19:37:09,016 CRITICAL Server Error
+2026-12-07 19:37:10,020 INFO Client Connected
+2026-12-07 19:37:11,025 WARNING High CPU Usage
+2026-12-07 19:37:12,030 DEBUG Processing Request
+2026-12-07 19:37:13,036 INFO Client Connected
+2026-12-07 19:37:14,041 WARNING Low Disk Space
+2026-12-07 19:37:15,046 ERROR Database Connection Failed
+2026-12-07 19:37:16,048 WARNING Low Disk Space
+2026-12-07 19:37:17,053 DEBUG Processing Request
+2026-12-07 19:37:18,057 DEBUG Checking Configuration
+2026-12-07 19:37:19,062 DEBUG Checking Configuration
+2026-12-07 19:37:20,067 WARNING High CPU Usage
+2026-12-07 19:37:21,069 ERROR Database Connection Failed
+2026-12-07 19:37:22,074 WARNING High Memory Usage
+2026-12-07 19:37:23,076 WARNING Low Disk Space
+2026-12-07 19:37:24,076 DEBUG Checking Configuration
+2026-12-07 19:37:25,078 INFO Client Connected
+2026-12-07 19:37:26,082 INFO Client Connected
+2026-12-07 19:37:27,083 WARNING High CPU Usage
+2026-12-07 19:37:28,087 CRITICAL Server Disconnected
+2026-12-07 19:37:29,091 DEBUG Processing Request
+2026-12-07 19:37:30,097 DEBUG Processing Request
+2026-12-07 19:37:31,100 ERROR Database Connection Failed
+2026-12-07 19:37:32,104 WARNING Low Disk Space
+2026-12-07 19:37:33,106 CRITICAL Server Disconnected
+2026-12-07 19:37:34,111 ERROR Database Connection Failed
+2026-12-07 19:37:35,116 DEBUG Processing Request
+2026-12-07 19:37:36,119 INFO Client Connected
+2026-12-07 19:37:37,123 DEBUG Processing Request
+2026-12-07 19:37:38,126 CRITICAL Server Error
+2026-12-07 19:37:39,132 INFO Client Connected
+2026-12-07 19:37:40,136 WARNING High CPU Usage
+2026-12-07 19:37:41,142 INFO Client Connected
+2026-12-07 19:37:42,147 ERROR File not found
+2026-12-07 19:37:43,152 DEBUG Processing Request
+2026-12-07 19:37:44,157 DEBUG Checking Configuration
+2026-12-07 19:37:45,162 INFO Client Connected
+2026-12-07 19:37:46,168 CRITICAL Server Error
+2026-12-07 19:37:47,173 DEBUG Processing Request
+2026-12-07 19:37:48,174 DEBUG Checking Configuration
+2026-12-07 19:37:49,180 DEBUG Checking Configuration
+2026-12-07 19:37:50,185 ERROR Database Connection Failed
+2026-12-07 19:37:51,190 DEBUG Checking Configuration
+2026-12-07 19:37:52,196 ERROR File not found
+2026-12-07 19:37:53,200 CRITICAL Server Error
+2026-12-07 19:37:54,201 ERROR File not found
+2026-12-07 19:37:55,206 WARNING High Memory Usage
+2026-12-07 19:37:56,211 ERROR File not found
+2026-12-07 19:37:57,217 DEBUG Processing Request
+2026-12-07 19:37:58,222 INFO Client Connected
+2026-12-07 19:37:59,225 INFO Client Connected
+2026-12-07 19:38:00,226 CRITICAL Server Disconnected
+2026-12-07 19:38:01,227 DEBUG Checking Configuration
+2026-12-07 19:38:02,232 WARNING High CPU Usage
+2026-12-07 19:38:03,237 DEBUG Processing Request
+2026-12-07 19:38:04,242 WARNING High Memory Usage
+2026-12-07 19:38:05,247 WARNING High Memory Usage
+2026-12-07 19:38:06,248 ERROR Database Connection Failed

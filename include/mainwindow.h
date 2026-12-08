@@ -1,14 +1,16 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include "FileMode.h"
 #include "Observer.h"
 #include "RegexProcessor.h"
+#include "FileViewerFacade.h"
+#include "RegexRulesDialog.h"
 
 #include <vector>
 #include <string>
 #include <QTimer>
 #include <QMainWindow>
+#include <QPointer>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -35,13 +37,15 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
-    FileMode* activeMode = nullptr;
     QTimer *timer;
+    FileViewerFacade facade;
 
     void update(FileEvent event, const string& data) override;
 
     RegexProcessor processor; 
     vector<string> rawLogs;
+
+    QPointer<RegexRulesDialog> regexDialog;
 
     void displayLine(const string& line);
 };

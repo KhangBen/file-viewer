@@ -3,6 +3,7 @@
 
 #include "Subject.h"
 #include <iostream>
+#include <cstdint>
 using namespace std;
 
 class FileMode : public Subject
