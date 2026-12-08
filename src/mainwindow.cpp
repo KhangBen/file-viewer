@@ -3,11 +3,14 @@
 #include "SingleFileFactory.h"
 #include "DirectoryFactory.h"
 #include "RegexRulesDialog.h"
+#include "CaptureDialog.h"
 
 #include <QFileDialog>
 #include <QScrollBar>
 #include <QTextCharFormat>
 #include <sstream>
+#include <QTextDocumentFragment>
+#include <QMessageBox>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -187,11 +190,11 @@ void MainWindow::handleRegexRules()
 {
     qDebug() << "Regex Rules button clicked";
 
-    RegexRulesDialog regex(processor, this);
+    RegexRulesDialog* regex = new RegexRulesDialog(processor, this);
 
-    regex.exec();
-    refreshDisplay();
-        
+    connect(regex, SIGNAL(rulesChanged()), this, SLOT(refreshDisplay()));
+
+    regex->show();
 }
 
 void MainWindow::displayLine(const string& line)
@@ -248,5 +251,23 @@ void MainWindow::refreshDisplay()
 void MainWindow::handleCapture()
 {
     qDebug() << "Capture button clicked";
+
+    // get the position of the cursor
+    QTextCursor cursor = ui->fileOutput->textCursor();
+    
+    if (!cursor.hasSelection())
+    {
+        QMessageBox::warning(this,
+            "No Text Selected",
+            "Please highlight to select text.");
+    }
+    else
+    {
+        QString selectedText = cursor.selection().toPlainText();
+        CaptureDialog* capture= new CaptureDialog(selectedText, this);
+        capture->show();
+    }
+
+
 
 }

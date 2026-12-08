@@ -31,6 +31,7 @@ private slots:
     void handleCapture();
 
     void handleFileUpdates();
+    void refreshDisplay();
 
 private:
     Ui::MainWindow *ui;
@@ -43,7 +44,6 @@ private:
     vector<string> rawLogs;
 
     void displayLine(const string& line);
-    void refreshDisplay();
 };
 
 #endif // MAINWINDOW_H

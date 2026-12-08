@@ -14,6 +14,7 @@ qt_add_executable(FileViewer
     src/SingleFileMode.cpp
     src/ui/mainwindow.ui
     src/ui/RegexRulesDialog.ui
+    src/ui/CaptureDialog.ui
     src/DirectoryFactory.cpp
     src/DirectoryMode.cpp
     src/Subject.cpp
@@ -21,6 +22,7 @@ qt_add_executable(FileViewer
     src/HighlightStrategy.cpp
     src/RegexProcessor.cpp
     src/RegexRulesDialog.cpp
+    src/CaptureDialog.cpp
     include/mainwindow.h
     include/FileMode.h
     include/FileModeFactory.h
@@ -35,6 +37,7 @@ qt_add_executable(FileViewer
     include/RegexProcessor.h
     include/RegexRulesDialog.h
     include/RegexStrategy.h
+    include/CaptureDialog.h
 )
 
 target_link_libraries(FileViewer
