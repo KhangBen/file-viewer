@@ -31,14 +31,8 @@ cmake --build build
 On macOS:
 
 ```bash
-open build/FileViewer.app
-```
-
-for debugging use:
-```bash
 ./build/FileViewer.app/Contents/MacOS/FileViewer
 ```
-
 
 ## Development Tools
 
