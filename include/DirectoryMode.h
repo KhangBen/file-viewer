@@ -7,7 +7,7 @@ class DirectoryMode : public FileMode
     private:
         filesystem::path selectedDirectory;
     public:
-        DirectoryMode(string filePa);
+        DirectoryMode(string filePath);
         string getTargetFile() override;
 
 };

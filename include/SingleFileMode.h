@@ -8,6 +8,6 @@ class SingleFileMode : public FileMode
         string selectedFilePath; 
 
     public:
-        SingleFileMode(string filePa);
+        SingleFileMode(string filePath);
         string getTargetFile() override; 
 };
