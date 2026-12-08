@@ -1,7 +1,5 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
-#include "SingleFileFactory.h"
-#include "DirectoryFactory.h"
 #include "RegexRulesDialog.h"
 #include "CaptureDialog.h"
 
@@ -15,6 +13,7 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
+    , facade(this)
 {
     ui->setupUi(this);
     this->setWindowTitle("FileViewer");
@@ -36,7 +35,6 @@ MainWindow::~MainWindow()
 {
     qDebug() << "Quitting Program";
     delete ui;
-    delete activeMode;
 }
 
 void MainWindow::update(FileEvent event, const string& data)
@@ -93,11 +91,7 @@ void MainWindow::update(FileEvent event, const string& data)
 
 void MainWindow::handleFileUpdates()
 {
-    if (activeMode == nullptr) {
-        return;
-    }
-
-    activeMode->checkForUpdates();
+    facade.checkForUpdates();
 }
 
 void MainWindow::handleOpenFile()
@@ -119,27 +113,14 @@ void MainWindow::handleOpenFile()
         return;
     }
 
-    // creating SingleFileFactory object
-    SingleFileFactory singleFactory;
-
-    // delete previous object
-    delete activeMode;
-
     // remove previous file's output
     ui->fileOutput->clear();
 
     // clear rawLogs
     rawLogs.clear();
 
-    // call createMode() with the selected path and store returned object in activeMode
-    activeMode = singleFactory.createMode(fileName.toStdString());
-
-    // Register MainWindow with the new Subject
-    activeMode->attach(this);
-
-    // read and displays the newly selected file's contents
-    handleFileUpdates();
-
+    // delegate factory object creation to facade
+    facade.openFile(fileName.toStdString());
 }
 
 void MainWindow::handleOpenDirectory()
@@ -161,12 +142,6 @@ void MainWindow::handleOpenDirectory()
         return;
     }
 
-    // create directory factory object
-    DirectoryFactory directoryFactory;
-
-    // delete previous object
-    delete activeMode;
-
     // remove previous file's output
     ui->fileOutput->clear();
 
@@ -176,25 +151,28 @@ void MainWindow::handleOpenDirectory()
     // waiting for log files in the directory
     ui->fileOutput->setText("Waiting for log files...");
     
-    // call createMode() with the selected path and store returned object in activeMode
-    activeMode = directoryFactory.createMode(directoryPath.toStdString());
-
-    // Register MainWindow with the new Subject
-    activeMode->attach(this);
-
-    // read and displays the newly selected file's contents
-    handleFileUpdates();
+    // delegate factory object creation to facade
+    facade.openDirectory(directoryPath.toStdString());
 }
 
 void MainWindow::handleRegexRules()
 {
     qDebug() << "Regex Rules button clicked";
 
-    RegexRulesDialog* regex = new RegexRulesDialog(processor, this);
+    // check if the dialog already exists
+    if(!regexDialog.isNull())
+    {
+        regexDialog->show();
+        regexDialog->raise();
+        regexDialog->activateWindow();
+        return;
+    }
 
-    connect(regex, SIGNAL(rulesChanged()), this, SLOT(refreshDisplay()));
+    regexDialog = new RegexRulesDialog(processor, this);
 
-    regex->show();
+    connect(regexDialog.data(), SIGNAL(rulesChanged()), this, SLOT(refreshDisplay()));
+
+    regexDialog->show();
 }
 
 void MainWindow::displayLine(const string& line)

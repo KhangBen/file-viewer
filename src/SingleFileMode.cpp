@@ -1,8 +1,8 @@
 #include "SingleFileMode.h"
 
-SingleFileMode::SingleFileMode(string filePa)
+SingleFileMode::SingleFileMode(string filePath)
 {
-    this->selectedFilePath = filePa;
+    this->selectedFilePath = filePath;
 }
 
 string SingleFileMode::getTargetFile()  

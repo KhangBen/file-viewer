@@ -32,9 +32,16 @@ string FileMode::readFile()
 
     while (getline(file, line)) {
         newContent += line + "\n";
-        // updating last read position
-        // add 1 because getline excludes \n
-        this->lastReadPosition += line.size() + 1;
+        
+        // acount for the characters read
+        this->lastReadPosition += line.size();
+
+        // acount for the newline if one was consumed
+        if(!file.eof())
+        {
+            this->lastReadPosition += 1;
+        }
+
     }
         
     file.close();
@@ -84,6 +91,9 @@ void FileMode::checkForUpdates()
     else 
     {
         this->lastReadPosition = 0;
+
+        notify(FileEvent::FILE_CHANGED, this->filePath); 
+
         string content = readFile();
         if (!content.empty())
             notify(FileEvent::NEW_CONTENT, content);    
